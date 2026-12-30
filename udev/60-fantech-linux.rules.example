@@ -1,0 +1,39 @@
+# 60-fantech-linux.rules.example
+#
+# This is a TEMPLATE, not an installed file. fantech-linux does not install it.
+# Version 0.1.0 does not need it: `fantechctl scan` only reads sysfs.
+#
+# When a future read/write backend needs to open /dev/hidraw as a normal user,
+# udev must grant permission. This file shows one way to do that.
+#
+# What the rule below does, if you install it:
+#   - for matching hidraw nodes, it adds TAG+="uaccess"
+#   - systemd-logind then gives the user who is logged in at the local seat
+#     access to that device node (an ACL on /dev/hidrawN)
+#   - it does not change permissions of other devices
+#   - it does not load modules, run programs or change drivers
+#
+# ATTRS{idVendor}/ATTRS{idProduct} are used instead of ATTRS, because for hidraw
+# the USB IDs live on the parent USB device, not on the hidraw node itself.
+#
+# To try it (review first, keep a backup):
+#   sudo cp udev/60-fantech-linux.rules.example /etc/udev/rules.d/60-fantech-linux.rules
+#   # edit the file and keep only the devices you own
+#   sudo udevadm control --reload-rules
+#   # replug the device, or: sudo udevadm trigger --subsystem-match=hidraw
+#
+# To remove it:
+#   sudo rm /etc/udev/rules.d/60-fantech-linux.rules
+#   sudo udevadm control --reload-rules
+#
+# Use ATTRS{idVendor}=="<vid>", ATTRS{idProduct}=="<pid>" for confirmed records
+# only. Do not grant access to a whole vendor ID.
+
+# Example: Fantech Helios UX3 V2 (confirmed via libratbag issue #1565)
+# SUBSYSTEM=="hidraw", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="0027", TAG+="uaccess"
+
+# Example: Fantech Kanata S VX9S (confirmed via linux-hardware.org)
+# SUBSYSTEM=="hidraw", ATTRS{idVendor}=="30fa", ATTRS{idProduct}=="1201", TAG+="uaccess"
+
+# Older systems without systemd-logind may need a group rule instead, for example:
+# SUBSYSTEM=="hidraw", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="0027", GROUP="plugdev", MODE="0660"
