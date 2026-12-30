@@ -1,0 +1,22 @@
+schema = 1
+
+[[devices]]
+id = "36ae:fe9c"
+name = "Fantech MK894 Maxpower II"
+vendor = "Fantech"
+class = "keyboard"
+transport = "usb"
+verification = "community-reported"
+summary = "Mechanical RGB keyboard. One community project (FantasTech, Rust) reports this USB ID for the Fantech MK894 Maxpower II and describes an IAP bootloader at product ID feab. The linux-hardware probe database has a keyboard at 36ae:fe9c under the name 'XHWMicro XHWKeyboard', not Fantech. The ID exists, but the tie to this Fantech model is community-reported only. Never target the bootloader ID."
+sources = [
+  { url = "https://github.com/serieh/FantasTech", note = "Community README: Fantech MK894 Maxpower II, USB vendor ID 0x36AE, product ID 0xFE9C, IAP bootloader PID 0xFEAB" },
+  { url = "https://linux-hardware.org/?id=usb:36ae-fe9c", note = "Probe page: ID USB 36ae:fe9c, class 03-01-01 input/keyboard, vendor XHWMicro, name XHWKeyboard; no Fantech name on the page" },
+]
+features = [
+  { name = "basic-input", status = "kernel-default", note = "Class 03-01-01 keyboard, supported by generic kernel HID drivers per the linux-hardware page; not tested on a Fantech unit by this project" },
+  { name = "lighting", status = "via-community-tool", note = "Community project reports RGB control and an OpenRGB daemon; protocol not verified by this project" },
+  { name = "key-assignments", status = "unknown" },
+  { name = "macros", status = "unknown" },
+  { name = "firmware-update", status = "not-supported", note = "Out of scope. The reported bootloader PID 36ae:feab must never be sent commands by this project" },
+]
+tags = ["keyboard", "lighting", "36ae", "bootloader-warning", "shared-vendor-id"]

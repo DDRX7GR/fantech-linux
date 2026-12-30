@@ -1,0 +1,19 @@
+schema = 1
+
+[[devices]]
+id = "18f8:0fc0"
+name = "Fantech THOR X9"
+vendor = "Fantech"
+class = "mouse"
+transport = "usb"
+verification = "community-reported"
+summary = "Macro gaming mouse. The community driver uses vendor ID 18f8 and product ID 0fc0, which the same README shows as a generic Maxxter gaming mouse ID. The ID is probably not unique to Fantech, so detection by ID alone is weak for this model."
+sources = [
+  { url = "https://github.com/muharamdani/FantechX9ThorDriver", note = "Community driver (Python, libusb): default vendor ID 0x18f8, product ID 0x0fc0; README says to change them if lsusb differs" },
+  { url = "https://github.com/libratbag/libratbag/issues/1521", note = "libratbag feature request for THOR X9, closed as not planned; links the community driver" },
+]
+features = [
+  { name = "basic-input", status = "kernel-default" },
+  { name = "config-over-usb-control", status = "via-community-tool", note = "Community tool uses libusb control transfers; protocol not verified by this project" },
+]
+tags = ["mouse", "shared-vendor-id", "18f8"]

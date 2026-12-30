@@ -1,0 +1,22 @@
+schema = 1
+
+[[devices]]
+id = "30fa:1440"
+name = "Fantech THOR II X16 V2"
+vendor = "Fantech"
+class = "mouse"
+transport = "usb"
+verification = "community-reported"
+summary = "RGB gaming mouse with two community Linux configuration tools. They report USB ID 30fa:1440 and describe the work as experimental reverse engineering. Not independently confirmed."
+sources = [
+  { url = "https://github.com/RajanDhamala/fantech-thor-ii-x16v2-linux", note = "Community README: model X16v2, USB ID 30fa:1440, experimental" },
+  { url = "https://github.com/pamuduchat/thorctl", note = "Second community tool: DPI, RGB, button mapping and polling rate for the X16 V2" },
+]
+features = [
+  { name = "basic-input", status = "kernel-default" },
+  { name = "dpi", status = "via-community-tool", note = "Claimed by community tool; not verified" },
+  { name = "polling-rate", status = "via-community-tool", note = "Claimed by community tool; not verified" },
+  { name = "buttons", status = "via-community-tool", note = "Claimed by community tool; not verified" },
+  { name = "lighting", status = "via-community-tool", note = "Claimed by community tool; not verified" },
+]
+tags = ["mouse", "30fa"]

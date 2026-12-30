@@ -1,0 +1,21 @@
+schema = 1
+
+[[devices]]
+id = "258a:002a"
+name = "Fantech MaxPower MK853"
+vendor = "Fantech"
+oem_vendor = "Sino Wealth (reported lsusb string: SINO WEALTH Fantech MaxPower MK853 Gaming Keyboard)"
+class = "keyboard"
+transport = "usb"
+verification = "community-reported"
+summary = "Mechanical keyboard on the Sinowealth 258a:002a platform. One small community tool controls its lighting over USB HID. The USB ID has not been independently confirmed in a public hardware database."
+sources = [
+  { url = "https://github.com/tabbyyyyyyy/mk853-rgb", note = "Community README: USB ID 258a:002a, effect/speed/brightness control over USB HID, settings stored in the keyboard" },
+]
+features = [
+  { name = "basic-input", status = "kernel-default", note = "Standard keyboard input expected through usbhid; not tested by this project" },
+  { name = "lighting", status = "via-community-tool", note = "Community project sets effect, speed and brightness; OpenRGB is reported not to support this board" },
+  { name = "key-assignments", status = "unknown" },
+  { name = "macros", status = "unknown" },
+]
+tags = ["sinowealth", "keyboard", "lighting"]

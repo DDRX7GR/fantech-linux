@@ -1,0 +1,22 @@
+schema = 1
+
+[[devices]]
+id = "30fa:1201"
+name = "Fantech Kanata S VX9S"
+vendor = "Fantech"
+class = "mouse"
+transport = "usb"
+verification = "confirmed"
+summary = "USB input/mouse (interface class 03-01-02) listed in the linux-hardware public probe database. Works with generic kernel HID drivers. Configuration features are not researched yet."
+sources = [
+  { url = "https://linux-hardware.org/?id=usb:30fa-1201", note = "Probe page: ID USB 30fa:1201, class 03-01-02 input/mouse, vendor FANTECH, name Kanata S VX9S" },
+  { url = "https://github.com/froyoandroid/Fantech-Kanata-S-VX9S-RE", note = "Community project also uses the name Kanata S (VX9S) but states USB ID 30fa:1040; conflict is not resolved" },
+]
+features = [
+  { name = "basic-input", status = "kernel-default", note = "Generic HID class 03-01-02 device, supported by stock kernel drivers per the linux-hardware page" },
+  { name = "buttons", status = "unknown" },
+  { name = "dpi", status = "unknown" },
+  { name = "lighting", status = "unknown" },
+  { name = "profiles", status = "unknown" },
+]
+tags = ["mouse", "id-conflict"]

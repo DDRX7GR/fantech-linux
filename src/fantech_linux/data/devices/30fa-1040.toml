@@ -1,0 +1,19 @@
+schema = 1
+
+[[devices]]
+id = "30fa:1040"
+name = "Fantech Kanata S VX9S (community-reported ID)"
+vendor = "Fantech"
+class = "mouse"
+transport = "usb"
+verification = "community-reported"
+summary = "A community reverse-engineering project states this ID for the Kanata S (VX9S). The linux-hardware probe database lists the same model as 30fa:1201. The conflict is unresolved; both IDs stay in the database until someone with the hardware checks lsusb."
+sources = [
+  { url = "https://github.com/froyoandroid/Fantech-Kanata-S-VX9S-RE", note = "Community README: Kanata S (VX9S), USB ID 30fa:1040" },
+  { url = "https://linux-hardware.org/?id=usb:30fa-1201", note = "Conflicting public probe: Kanata S VX9S listed as 30fa:1201" },
+]
+features = [
+  { name = "basic-input", status = "kernel-default" },
+  { name = "config-over-hidraw", status = "via-community-tool", note = "Community project includes protocol notes and a libratbag driver patch; not verified" },
+]
+tags = ["mouse", "id-conflict", "30fa"]

@@ -1,0 +1,18 @@
+schema = 1
+
+[[devices]]
+id = "25a7:fa56"
+name = "Fantech Helios XD3 (wired USB)"
+vendor = "Fantech"
+class = "mouse"
+transport = "usb"
+verification = "community-reported"
+summary = "Wired connection of the Helios XD3, reported under vendor ID 25a7 with product ID fa56. A community configurator talks to it over /dev/hidraw. Not independently confirmed."
+sources = [
+  { url = "https://github.com/GitterBois/fantech-helios-xd3-linux", note = "Community README: VID 0x25A7, PID 0xFA56 for wired USB; hidraw configurator" },
+]
+features = [
+  { name = "basic-input", status = "kernel-default" },
+  { name = "config-over-hidraw", status = "via-community-tool", note = "Community tool uses /dev/hidraw; protocol not verified by this project" },
+]
+tags = ["mouse", "25a7"]

@@ -1,0 +1,23 @@
+schema = 1
+
+[[devices]]
+id = "258a:0027"
+name = "Fantech Helios UX3 V2"
+vendor = "Fantech"
+oem_vendor = "Sino Wealth (product string: SINOWEALTH Fantech Helios UX3)"
+class = "mouse"
+transport = "usb"
+verification = "confirmed"
+summary = "Gaming mouse on the Sinowealth 258a:0027 platform. A user report in libratbag issue #1565 shows the sinowealth driver binding, firmware version V131 rejected by older libratbag, and LED control not working."
+sources = [
+  { url = "https://github.com/libratbag/libratbag/issues/1565", note = "User report, ratbagd raw log: bus 0x03 vendor 0x258a product 0x27; firmware V131; LED discussion" },
+  { url = "https://linux-hardware.org/?view=search&vendor=Fantech", note = "Checked 2026-12-30: not listed in the linux-hardware vendor search" },
+]
+features = [
+  { name = "basic-input", status = "kernel-default", note = "Mouse works through the generic HID input driver; shown by the hidraw/evdev nodes in the issue log" },
+  { name = "buttons", status = "via-libratbag", note = "libratbag sinowealth driver handles 258a:0027; issue comments show button config after manual device entry" },
+  { name = "dpi", status = "prototype-needed", note = "libratbag has DPI support for the Sinowealth platform, but this model is not in the device files" },
+  { name = "lighting", status = "prototype-needed", note = "Issue comments report LED control not working through libratbag; manual says LEDs are configurable in vendor software" },
+  { name = "profiles", status = "prototype-needed", note = "Sinowealth platform has profile commands in libratbag; not verified on this model" },
+]
+tags = ["sinowealth", "mouse"]

@@ -1,0 +1,17 @@
+schema = 1
+
+[[devices]]
+id = "1d6c:1278"
+name = "Fantech Luminous C30"
+vendor = "Fantech"
+class = "camera"
+transport = "usb"
+verification = "confirmed"
+summary = "USB camera listed in the linux-hardware public probe database. It uses the standard USB Video Class driver. It is not a keyboard, mouse or headset, and is included only because the database covers all Fantech USB devices."
+sources = [
+  { url = "https://linux-hardware.org/?id=usb:1d6c-1278", note = "Probe page: ID USB 1d6c:1278, class 0e-01-00, vendor Fantech, name Fantech Luminous C30" },
+]
+features = [
+  { name = "camera", status = "kernel-default", note = "USB Video Class (uvcvideo), per the linux-hardware driver table" },
+]
+tags = ["camera"]
